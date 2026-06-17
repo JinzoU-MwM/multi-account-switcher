@@ -42,4 +42,13 @@ describe('fillAndMaybeSubmit', () => {
     fillAndMaybeSubmit(detectLoginForm(document)!, { username: '', password: 'x' }, false);
     expect(click).not.toHaveBeenCalled();
   });
+
+  it('calls requestSubmit when autoSubmit is true and there is no submit button', () => {
+    document.body.innerHTML = `<form><input type="password" id="p"></form>`;
+    const detected = detectLoginForm(document)!;
+    const requestSubmit = vi.fn();
+    detected.form!.requestSubmit = requestSubmit;
+    fillAndMaybeSubmit(detected, { username: '', password: 'secret' }, true);
+    expect(requestSubmit).toHaveBeenCalledOnce();
+  });
 });

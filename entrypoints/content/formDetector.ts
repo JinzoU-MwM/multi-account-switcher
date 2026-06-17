@@ -32,7 +32,7 @@ function findUsernameField(scope: ParentNode, password: HTMLInputElement): HTMLI
 function usernameScore(el: HTMLInputElement): number {
   const hay = `${el.autocomplete} ${el.name} ${el.id} ${el.type}`.toLowerCase();
   let s = 0;
-  if (el.autocomplete && el.autocomplete.includes('username')) s += 5;
+  if (el.autocomplete && el.autocomplete.includes('username')) s += 8;
   if (el.type === 'email') s += 4;
   if (/email/.test(hay)) s += 3;
   if (/user|login|account/.test(hay)) s += 2;

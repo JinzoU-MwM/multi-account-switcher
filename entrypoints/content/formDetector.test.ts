@@ -36,4 +36,9 @@ describe('detectLoginForm', () => {
     setBody(`<form><input type="text" id="real"><input type="text" id="hid" style="display:none"><input type="password"></form>`);
     expect(detectLoginForm(document)!.username?.id).toBe('real');
   });
+
+  it('prefers autocomplete=username over type=email even when email comes first in DOM', () => {
+    setBody(`<form><input type="email" id="em"><input type="text" autocomplete="username" id="ac"><input type="password"></form>`);
+    expect(detectLoginForm(document)!.username?.id).toBe('ac');
+  });
 });

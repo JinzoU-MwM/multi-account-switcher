@@ -27,8 +27,9 @@ export function showSavePrompt(domain: string, username: string, onSave: () => v
       </div>
     </div>`;
   document.body.appendChild(host);
-  const close = () => host.remove();
+  let autoCloseTimer: ReturnType<typeof setTimeout> | undefined;
+  const close = () => { clearTimeout(autoCloseTimer); host.remove(); };
   shadow.getElementById('mas-save-no')!.addEventListener('click', close);
   shadow.getElementById('mas-save-yes')!.addEventListener('click', () => { onSave(); close(); });
-  setTimeout(close, 15000);
+  autoCloseTimer = setTimeout(close, 15000);
 }

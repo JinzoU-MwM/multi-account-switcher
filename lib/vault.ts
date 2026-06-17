@@ -4,7 +4,7 @@ import { getDeviceKey } from './keystore';
 import { registrableDomain } from './domain';
 import type { Account, AccountSummary, Credential, ImportRow } from './types';
 
-const SEP = ' ';
+const SEP = '\0';
 const dedupeKey = (domain: string, username: string) => domain + SEP + username;
 const toSummary = (a: Account): AccountSummary => ({
   id: a.id, domain: a.domain, username: a.username, updatedAt: a.updatedAt,
