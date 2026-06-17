@@ -14,12 +14,15 @@ export default function EditAccountDialog({ account, onClose, onSave }: Props) {
 
   async function submit() {
     setBusy(true);
-    await onSave({
-      username: username !== account.username ? username : undefined,
-      password: password ? password : undefined,
-    });
-    setBusy(false);
-    onClose();
+    try {
+      await onSave({
+        username: username !== account.username ? username : undefined,
+        password: password ? password : undefined,
+      });
+      onClose();
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (

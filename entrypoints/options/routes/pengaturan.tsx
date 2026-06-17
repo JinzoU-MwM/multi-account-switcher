@@ -11,7 +11,7 @@ export default function PengaturanPage() {
 
   async function patch(changes: Partial<Settings>) {
     const next = await sendMessage('setSettings', changes);
-    if (changes.theme) applyTheme(next.theme);
+    if (changes.theme != null) applyTheme(next.theme);
     qc.setQueryData(['settings'], next);
   }
 

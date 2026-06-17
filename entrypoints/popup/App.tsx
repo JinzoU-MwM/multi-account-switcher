@@ -51,7 +51,13 @@ export default function App() {
         {!domain && <Empty text="Buka halaman login sebuah situs untuk melihat akun tersimpan." />}
         {domain && accountsQuery.isLoading && <Empty text="Memuat…" />}
         {domain && !accountsQuery.isLoading && accounts.length === 0 && (
-          <Empty text={`Belum ada akun tersimpan untuk ${domain}.`} />
+          <Empty
+            text={
+              q
+                ? `Tidak ada akun yang cocok dengan "${q}".`
+                : `Belum ada akun tersimpan untuk ${domain}.`
+            }
+          />
         )}
         <ul className="space-y-1">
           {accounts.map((a) => (

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   useReactTable, getCoreRowModel, getFilteredRowModel, flexRender,
@@ -22,13 +22,16 @@ export default function AkunPage() {
   });
   const data = accountsQuery.data ?? [];
 
-  async function remove(ids: string[]) {
-    if (ids.length === 0) return;
-    if (!confirm(`Hapus ${ids.length} akun?`)) return;
-    await sendMessage('deleteAccounts', ids);
-    setRowSelection({});
-    await qc.invalidateQueries();
-  }
+  const remove = useCallback(
+    async (ids: string[]) => {
+      if (ids.length === 0) return;
+      if (!confirm(`Hapus ${ids.length} akun?`)) return;
+      await sendMessage('deleteAccounts', ids);
+      setRowSelection({});
+      await qc.invalidateQueries();
+    },
+    [qc],
+  );
 
   const columns = useMemo(
     () => [
@@ -58,7 +61,7 @@ export default function AkunPage() {
         ),
       }),
     ],
-    [],
+    [remove, setEditing],
   );
 
   const table = useReactTable({
